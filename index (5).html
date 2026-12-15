@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAJAASIN | Ikan Asin Premium Laut Dalam Selayar — PT Takabonerate Samudra Indonesia</title>
+    <meta name="description" content="RAJAASIN menghadirkan 5 varian ikan asin premium pilihan langsung dari perairan laut dalam Selayar & Pulau Rajuni, Sulawesi Selatan. Higienis, tanpa pengawet, dan dikemas vakum modern.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png.png">
+    <link rel="apple-touch-icon" href="favicon.png.png">
+
+    <!-- Open Graph / Social Media Share -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="RAJAASIN">
+    <meta property="og:title" content="RAJAASIN | Ikan Asin Premium Laut Dalam Selayar">
+    <meta property="og:description" content="Ikan asin premium pilihan dari Pulau Rajuni & Kepulauan Selayar. Higienis, 100% tanpa formalin, dan dikemas vakum kedap udara.">
+    <meta property="og:image" content="hero-rajaasin.webp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RAJAASIN | Ikan Asin Premium Laut Dalam Selayar">
+    <meta name="twitter:description" content="Ikan asin premium pilihan dari Pulau Rajuni & Kepulauan Selayar. Higienis, tanpa pengawet, dan dikemas vakum modern.">
+    <meta name="twitter:image" content="hero-rajaasin.webp.png">
+
+    <!-- Inisialisasi Tema Gelap/Terang Sebelum Render (Anti-Kedip) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('rajaasin-theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+
+    <!-- Google Fonts: Cinzel, Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Konfigurasi Warna, Dark Mode & Tipografi Brand RAJAASIN -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#142B3B',
+                            dark: '#0D1E2A',
+                            darker: '#08131B',
+                            light: '#1E3E54'
+                        },
+                        gold: {
+                            DEFAULT: '#B78B45',
+                            light: '#D0A660',
+                            dark: '#966F32'
+                        },
+                        charcoal: '#292929',
+                        cream: {
+                            DEFAULT: '#F5F0E5',
+                            dark: '#EAE2D1',
+                            light: '#FAF7F2'
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'luxury': '0 20px 40px -15px rgba(20, 43, 59, 0.12)',
+                        'luxury-dark': '0 20px 40px -15px rgba(0, 0, 0, 0.45)',
+                        'gold-glow': '0 10px 25px -5px rgba(183, 139, 69, 0.35)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F0E5;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #08131B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #142B3B;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #B78B45;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B78B45;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #D0A660 0%, #B78B45 50%, #966F32 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-pattern {
+            background-image: radial-gradient(rgba(183, 139, 69, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Animasi Teks Berjalan (Marquee) Halus & Seamless */
+        @keyframes marquee-scroll {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        .marquee-wrapper {
+            overflow: hidden;
+            position: relative;
+            mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 30s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream dark:bg-navy-darker text-charcoal dark:text-cream/90 font-sans antialiased selection:bg-gold selection:text-white overflow-x-hidden transition-colors duration-300">
+
+    <!-- ==================== 1. NAVBAR RESPONSIF ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-navy/95 dark:bg-navy-darker/95 backdrop-blur-md border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl bg-cream-light p-1 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform overflow-hidden shrink-0 border border-gold/40">
+                        <img src="favicon.png.png" alt="Logo RAJAASIN" class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <span class="font-cinzel text-xl sm:text-2xl font-bold tracking-widest text-cream block leading-none">RAJA<span class="text-gold">ASIN</span></span>
+                        <span class="text-[9px] sm:text-[10px] tracking-[0.12em] text-cream/80 uppercase block mt-1">Ikan Asin Takabonerate &bull; Cita Rasa Rajuni</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center space-x-7" aria-label="Navigasi Utama">
+                    <a href="#keunggulan" class="text-sm font-medium text-cream/90 hover:text-gold transition-colors">Keunggulan</a>
+                    <a href="#produk" class="text-sm font-medium text-cream/90 hover:text-gold transition-colors">Produk (5)</a>
+                    <a href="#alur-pemesanan" class="text-sm font-medium text-cream/90 hover:text-gold transition-colors">Alur Pemesanan</a>
+                    <a href="#testimoni" class="text-sm font-medium text-cream/90 hover:text-gold transition-colors">Testimoni</a>
+                    <a href="#tentang" class="text-sm font-medium text-cream/90 hover:text-gold transition-colors">Tentang Kami</a>
+                    <a href="#mitra" class="text-sm font-medium text-cream/90 hover:text-gold transition-colors">Mitra & B2B</a>
+                </nav>
+
+                <!-- Tombol Tema Gelap/Terang & CTA WhatsApp Desktop -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <button type="button" id="theme-toggle-desktop" aria-label="Ganti Tema Gelap atau Terang" title="Ganti Tema Gelap / Terang"
+                            class="w-10 h-10 rounded-full bg-navy-light/80 hover:bg-gold/20 border border-gold/30 text-gold flex items-center justify-center transition-all duration-300">
+                        <i class="fa-solid fa-moon text-base dark:hidden"></i>
+                        <i class="fa-solid fa-sun text-base hidden dark:inline"></i>
+                    </button>
+
+                    <a href="https://wa.me/6282343432072?text=Halo%20Admin%20RAJAASIN,%20saya%20tertarik%20untuk%20memesan%20ikan%20asin%20premium%20Selayar." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold hover:bg-gold-light text-navy-dark font-semibold text-sm transition-all duration-300 shadow-gold-glow hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Pesan Sekarang</span>
+                    </a>
+                </div>
+
+                <!-- Tombol Tema & Hamburger Mobile -->
+                <div class="lg:hidden flex items-center gap-2">
+                    <button type="button" id="theme-toggle-mobile" aria-label="Ganti Tema Gelap atau Terang"
+                            class="w-10 h-10 rounded-lg bg-navy-light/80 border border-gold/30 text-gold flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-moon text-base dark:hidden"></i>
+                        <i class="fa-solid fa-sun text-base hidden dark:inline"></i>
+                    </button>
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" aria-expanded="false" class="p-2.5 rounded-lg text-cream hover:text-gold hover:bg-navy-light focus:outline-none transition-colors">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-dark dark:bg-navy-darker border-t border-gold/20 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#keunggulan" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-cream hover:bg-navy-light hover:text-gold transition">Keunggulan</a>
+            <a href="#produk" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-cream hover:bg-navy-light hover:text-gold transition">Katalog Produk (5 Varian)</a>
+            <a href="#alur-pemesanan" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-cream hover:bg-navy-light hover:text-gold transition">Alur Pemesanan</a>
+            <a href="#testimoni" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-cream hover:bg-navy-light hover:text-gold transition">Testimoni Pelanggan</a>
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-cream hover:bg-navy-light hover:text-gold transition">Tentang Kami & Proses</a>
+            <a href="#mitra" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-cream hover:bg-navy-light hover:text-gold transition">Mitra Reseller & B2B</a>
+            <div class="pt-3 px-2">
+                <a href="https://wa.me/6282343432072?text=Halo%20Admin%20RAJAASIN,%20saya%20ingin%20bertanya%20tentang%20produk%20ikan%20asin%20premium." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gold text-navy-dark font-bold text-sm shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Hubungi WhatsApp Resmi</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-navy dark:bg-navy-darker text-cream overflow-hidden hero-pattern transition-colors duration-300">
+        <!-- Aksen Dekoratif Cahaya -->
+        <div class="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[500px] h-[500px] bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/4 w-[400px] h-[400px] bg-navy-light/50 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Kolom Teks Kiri -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-light/80 border border-gold/40 text-gold text-xs sm:text-sm font-medium tracking-wider uppercase mb-6">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Warisan Kuliner Bahari Sulawesi Selatan</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-cream mb-6">
+                        Kemewahan Cita Rasa <span class="gold-gradient-text italic">Ikan Asin Premium</span> Laut Dalam Selayar
+                    </h1>
+
+                    <p class="text-cream/85 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8 font-light">
+                        Dipilih langsung dari hasil tangkapan terbaik nelayan <strong>Pulau Rajuni & Kepulauan Selayar</strong>. Diolah secara higienis dengan garam alami murni tanpa pengawet berbahaya, serta dikemas vakum kedap udara untuk menjaga kesegaran dan aroma autentik hingga ke meja makan Anda.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#produk" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gold hover:bg-gold-light text-navy-dark font-bold text-sm sm:text-base transition-all duration-300 shadow-gold-glow flex items-center justify-center gap-2">
+                            <span>Jelajahi 5 Varian Produk</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="#alur-pemesanan" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-transparent hover:bg-white/5 border border-cream/30 hover:border-gold text-cream font-semibold text-sm sm:text-base transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-route text-gold text-base"></i>
+                            <span>Lihat Alur Pemesanan</span>
+                        </a>
+                    </div>
+
+                    <!-- Indikator Kepercayaan Singkat -->
+                    <div class="grid grid-cols-3 gap-4 pt-10 mt-10 border-t border-cream/10 max-w-xl mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">100%</p>
+                            <p class="text-xs sm:text-sm text-cream/70 mt-1">Tanpa Formalin & Pengawet</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">Vakum</p>
+                            <p class="text-xs sm:text-sm text-cream/70 mt-1">Kemasan Kedap Udara Higienis</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">5 Varian</p>
+                            <p class="text-xs sm:text-sm text-cream/70 mt-1">Ikan Pilihan Laut Selayar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Visual Kanan -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-2xl overflow-hidden border-2 border-gold/40 shadow-2xl bg-navy-dark aspect-[4/5] max-w-md mx-auto">
+                        <img src="hero-rajaasin.webp.png" 
+                             fetchpriority="high"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x1000/142B3B/B78B45?text=RAJAASIN+Premium+Selayar'"
+                             alt="Ikan Asin Premium Selayar RAJAASIN" 
+                             class="w-full h-full object-cover object-center opacity-90 hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- Overlay Gradasi Elegan -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/20 to-transparent"></div>
+                        
+                        <!-- Kartu Mengambang Sertifikasi Kualitas -->
+                        <div class="absolute bottom-5 left-5 right-5 bg-navy/90 backdrop-blur-md border border-gold/40 rounded-xl p-4 shadow-xl">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-full bg-gold/20 border border-gold flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-shield-halved text-gold text-xl"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-widest text-gold font-semibold">Standar Ekspor & Horeca</span>
+                                    <h3 class="font-serif text-base font-bold text-cream">PT Takabonerate Samudra Indonesia</h3>
+                                    <p class="text-xs text-cream/75 mt-0.5">Kualitas teruji dari Taman Nasional Takabonerate</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. KEUNGGULAN PRODUK ==================== -->
+    <section id="keunggulan" class="scroll-mt-24 py-20 bg-cream-light dark:bg-navy-dark relative border-b border-gold/15 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-gold font-semibold text-xs sm:text-sm tracking-[0.2em] uppercase">Mengapa Memilih RAJAASIN</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy dark:text-cream mt-2 mb-4">Standar Baru Kemewahan Ikan Asin Nusantara</h2>
+                <p class="text-charcoal/80 dark:text-cream/75 text-sm sm:text-base">Kami mengubah persepsi ikan asin tradisional menjadi sajian kuliner berkelas tinggi yang bersih, aman, dan terjaga mutunya.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Poin 1 -->
+                <div class="bg-white dark:bg-navy rounded-2xl p-7 border border-gold/20 shadow-luxury dark:shadow-luxury-dark hover:-translate-y-1.5 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-navy dark:bg-navy-dark text-gold flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-navy transition-colors">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-navy dark:text-cream mb-3">100% Ikan Segar Laut Dalam Selayar</h3>
+                    <p class="text-charcoal/75 dark:text-cream/75 text-sm leading-relaxed">Dipanen langsung dari perairan jernih bebas polusi di sekitar Pulau Rajuni dan Kepulauan Selayar, menghasilkan daging ikan yang tebal, gurih alami, dan tidak pahit.</p>
+                </div>
+
+                <!-- Poin 2 -->
+                <div class="bg-white dark:bg-navy rounded-2xl p-7 border border-gold/20 shadow-luxury dark:shadow-luxury-dark hover:-translate-y-1.5 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-navy dark:bg-navy-dark text-gold flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-navy transition-colors">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-navy dark:text-cream mb-3">Higienis & Tanpa Pengawet / Formalin</h3>
+                    <p class="text-charcoal/75 dark:text-cream/75 text-sm leading-relaxed">Diproses di ruang pengeringan tertutup bebas lalat dan debu menggunakan takaran garam murni yang pas (tidak terlalu asin) tanpa bahan kimia berbahaya.</p>
+                </div>
+
+                <!-- Poin 3 -->
+                <div class="bg-white dark:bg-navy rounded-2xl p-7 border border-gold/20 shadow-luxury dark:shadow-luxury-dark hover:-translate-y-1.5 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-navy dark:bg-navy-dark text-gold flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-navy transition-colors">
+                        <i class="fa-solid fa-box-archive"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-navy dark:text-cream mb-3">Kemasan Vakum Kedap Udara Tahan Lama</h3>
+                    <p class="text-charcoal/75 dark:text-cream/75 text-sm leading-relaxed">Teknologi <em>vacuum-sealed</em> mengunci aroma khas, mencegah oksidasi, menjaga tekstur tetap prima, serta aman dibawa sebagai oleh-oleh di kabin pesawat.</p>
+                </div>
+
+                <!-- Poin 4 -->
+                <div class="bg-white dark:bg-navy rounded-2xl p-7 border border-gold/20 shadow-luxury dark:shadow-luxury-dark hover:-translate-y-1.5 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-navy dark:bg-navy-dark text-gold flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-navy transition-colors">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-navy dark:text-cream mb-3">Siap Kirim ke Seluruh Indonesia</h3>
+                    <p class="text-charcoal/75 dark:text-cream/75 text-sm leading-relaxed">Didukung rantai distribusi yang rapi dari Makassar & Selayar dengan pengemasan ekstra aman untuk pengiriman reguler maupun ekspres ke seluruh Nusantara.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. KATALOG 5 PRODUK INTERAKTIF ==================== -->
+    <section id="produk" class="scroll-mt-24 py-20 lg:py-28 bg-cream dark:bg-navy-darker transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Katalog -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-gold font-semibold text-xs sm:text-sm tracking-[0.2em] uppercase">5 Koleksi Pilihan Terbaik</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy dark:text-cream mt-2 mb-4">Katalog Ikan Asin Premium</h2>
+                <p class="text-charcoal/80 dark:text-cream/75 text-sm sm:text-base">Pilih salah satu dari 5 varian unggulan kami dan sesuaikan berat kemasan vakum (250gr, 500gr, atau 1kg) untuk langsung memesan via WhatsApp.</p>
+            </div>
+
+            <!-- Filter Kategori Interaktif -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12" id="filter-buttons">
+                <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-navy dark:bg-gold text-cream dark:text-navy-dark shadow-md">
+                    Semua Varian (5)
+                </button>
+                <button type="button" data-filter="bestseller" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-navy text-navy dark:text-cream border border-navy/15 dark:border-gold/30 hover:border-gold">
+                    <i class="fa-solid fa-crown text-gold mr-1"></i> Best Seller
+                </button>
+                <button type="button" data-filter="karang" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-navy text-navy dark:text-cream border border-navy/15 dark:border-gold/30 hover:border-gold">
+                    Ikan Karang Premium
+                </button>
+                <button type="button" data-filter="khas" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-navy text-navy dark:text-cream border border-navy/15 dark:border-gold/30 hover:border-gold">
+                    Khas Selayar
+                </button>
+            </div>
+
+            <!-- Grid Kartu Produk (Simetris untuk 5 Produk dengan Flex Wrap Center) -->
+            <div id="product-grid" class="flex flex-wrap justify-center gap-8">
+                <!-- 5 Kartu produk akan dimuat di sini -->
+            </div>
+
+            <!-- Catatan Informasi Kemasan -->
+            <div class="mt-12 bg-navy/5 dark:bg-navy border border-navy/10 dark:border-gold/25 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4 text-center sm:text-left">
+                    <div class="w-12 h-12 rounded-full bg-gold/20 text-gold-dark dark:text-gold flex items-center justify-center shrink-0 mx-auto sm:mx-0">
+                        <i class="fa-solid fa-circle-info text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-serif font-bold text-navy dark:text-cream text-base">Butuh Pesanan Khusus atau Hampers Oleh-Oleh?</h4>
+                        <p class="text-xs sm:text-sm text-charcoal/80 dark:text-cream/75">Kami melayani permintaan potongan khusus (fillet/belah) serta paket hampers eksklusif untuk bingkisan keluarga maupun korporat.</p>
+                    </div>
+                </div>
+                <a href="https://wa.me/6282343432072?text=Halo%20RAJAASIN,%20saya%20ingin%20bertanya%20tentang%20paket%20hampers%20/%20pesanan%20khusus." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="shrink-0 px-5 py-2.5 rounded-xl bg-navy dark:bg-gold hover:bg-navy-light dark:hover:bg-gold-light text-cream dark:text-navy-dark text-xs sm:text-sm font-semibold transition">
+                    Tanya Admin
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. ALUR PEMESANAN + TEKS BERJALAN ==================== -->
+    <section id="alur-pemesanan" class="scroll-mt-24 py-20 lg:py-24 bg-navy dark:bg-navy-dark text-cream relative overflow-hidden border-y border-gold/25 transition-colors duration-300">
+        <!-- Pita Teks Berjalan (Marquee) di Bagian Atas Section -->
+        <div class="w-full bg-gold/15 border-y border-gold/30 py-3 mb-16 marquee-wrapper">
+            <div class="marquee-track flex items-center gap-10 text-xs sm:text-sm font-semibold tracking-wider uppercase text-gold-light">
+                <!-- Duplikasi 2x agar scrolling mulus tanpa putus -->
+                <div class="flex items-center gap-10 shrink-0 pr-10">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-fish text-gold"></i> 1. Pilih Varian Ikan & Berat Kemasan (250gr / 500gr / 1kg)</span>
+                    <span class="text-gold/40">&bull;</span>
+                    <span class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-gold"></i> 2. Klik Pesan Otomatis ke WhatsApp Admin</span>
+                    <span class="text-gold/40">&bull;</span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-gold"></i> 3. Konfirmasi Stok, Ongkir & Pembayaran Aman</span>
+                    <span class="text-gold/40">&bull;</span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-box-open text-gold"></i> 4. Pengemasan Vakum Higienis & Kirim ke Seluruh Indonesia</span>
+                    <span class="text-gold/40">&bull;</span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-clock text-gold"></i> Layanan Fast Response Senin–Sabtu 08.00–20.00 WITA</span>
+                    <span class="text-gold/40">&bull;</span>
+                </div>
+                <div class="flex items-center gap-10 shrink-0 pr-10" aria-hidden="true">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-fish text-gold"></i> 1. Pilih Varian Ikan & Berat Kemasan (250gr / 500gr / 1kg)</span>
+                    <span class="text-gold/40">&bull;</span>
+                    <span class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-gold"></i> 2. Klik Pesan Otomatis ke WhatsApp Admin</span>
+                    <span class="text-gold/40">&bull;</span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-gold"></i> 3. Konfirmasi Stok, Ongkir & Pembayaran Aman</span>
+                    <span class="text-gold/40">&bull;</span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-box-open text-gold"></i> 4. Pengemasan Vakum Higienis & Kirim ke Seluruh Indonesia</span>
+                    <span class="text-gold/40">&bull;</span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-clock text-gold"></i> Layanan Fast Response Senin–Sabtu 08.00–20.00 WITA</span>
+                    <span class="text-gold/40">&bull;</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-gold font-semibold text-xs sm:text-sm tracking-[0.2em] uppercase">Mudah, Cepat & Transparan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream mt-2 mb-4">Alur Pemesanan RAJAASIN</h2>
+                <p class="text-cream/75 text-sm sm:text-base">Hanya 4 langkah mudah untuk menikmati ikan asin premium laut dalam Selayar langsung di meja makan Anda.</p>
+            </div>
+
+            <!-- 4 Kolom Langkah Alur Pemesanan -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+                <!-- Langkah 1 -->
+                <div class="relative bg-navy-light/50 dark:bg-navy/70 border border-gold/25 rounded-2xl p-7 hover:border-gold transition-all duration-300 group">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-gold text-navy-dark font-serif font-bold text-xl flex items-center justify-center shadow-gold-glow">01</div>
+                        <i class="fa-solid fa-fish-fins text-2xl text-gold/50 group-hover:text-gold transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-cream mb-2.5">Pilih Varian & Berat</h3>
+                    <p class="text-cream/75 text-sm leading-relaxed">Tentukan jenis ikan pilihan Anda dari 5 varian katalog dan klik berat kemasan vakum (250gr, 500gr, atau 1kg).</p>
+                </div>
+
+                <!-- Langkah 2 -->
+                <div class="relative bg-navy-light/50 dark:bg-navy/70 border border-gold/25 rounded-2xl p-7 hover:border-gold transition-all duration-300 group">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-gold text-navy-dark font-serif font-bold text-xl flex items-center justify-center shadow-gold-glow">02</div>
+                        <i class="fa-brands fa-whatsapp text-2xl text-gold/50 group-hover:text-gold transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-cream mb-2.5">Kirim via WhatsApp</h3>
+                    <p class="text-cream/75 text-sm leading-relaxed">Klik tombol <strong>Pesan via WhatsApp</strong>. Detail produk, ukuran, dan estimasi harga akan terisi otomatis di layar chat Anda.</p>
+                </div>
+
+                <!-- Langkah 3 -->
+                <div class="relative bg-navy-light/50 dark:bg-navy/70 border border-gold/25 rounded-2xl p-7 hover:border-gold transition-all duration-300 group">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-gold text-navy-dark font-serif font-bold text-xl flex items-center justify-center shadow-gold-glow">03</div>
+                        <i class="fa-solid fa-file-invoice-dollar text-2xl text-gold/50 group-hover:text-gold transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-cream mb-2.5">Konfirmasi & Pembayaran</h3>
+                    <p class="text-cream/75 text-sm leading-relaxed">Admin kami mengonfirmasi ketersediaan stok, menghitung ongkir terbaik ke kota Anda, dan mengirimkan rincian pembayaran resmi.</p>
+                </div>
+
+                <!-- Langkah 4 -->
+                <div class="relative bg-navy-light/50 dark:bg-navy/70 border border-gold/25 rounded-2xl p-7 hover:border-gold transition-all duration-300 group">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-gold text-navy-dark font-serif font-bold text-xl flex items-center justify-center shadow-gold-glow">04</div>
+                        <i class="fa-solid fa-truck-fast text-2xl text-gold/50 group-hover:text-gold transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-cream mb-2.5">Vakum & Pengiriman</h3>
+                    <p class="text-cream/75 text-sm leading-relaxed">Pesanan disegel vakum kedap udara, dikemas aman berlapis, dan langsung dikirim disertai nomor resi pelacakan.</p>
+                </div>
+            </div>
+
+            <!-- CTA Bawah Alur Pemesanan -->
+            <div class="mt-12 text-center">
+                <a href="https://wa.me/6282343432072?text=Halo%20Admin%20RAJAASIN,%20saya%20ingin%20melakukan%20pemesanan%20ikan%20asin%20premium." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-gold hover:bg-gold-light text-navy-dark font-bold text-sm sm:text-base transition-all shadow-gold-glow hover:-translate-y-0.5">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Mulai Pesan Sekarang</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. TESTIMONI PELANGGAN ==================== -->
+    <section id="testimoni" class="scroll-mt-24 py-20 lg:py-24 bg-cream-light dark:bg-navy-darker border-b border-gold/15 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-gold font-semibold text-xs sm:text-sm tracking-[0.2em] uppercase">Ulasan Terverifikasi</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy dark:text-cream mt-2 mb-4">Kata Mereka Tentang RAJAASIN</h2>
+                <p class="text-charcoal/80 dark:text-cream/75 text-sm sm:text-base">Kepercayaan keluarga dan mitra kuliner di seluruh Indonesia adalah bukti nyata standar kualitas kami.</p>
+            </div>
+
+            <!-- Grid Testimoni (Dimuat dari testimoni.js + Fallback Otomatis) -->
+            <div id="testimonial-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Kartu testimoni akan dimuat di sini -->
+            </div>
+
+            <!-- CTA Kirim Testimoni -->
+            <div class="mt-12 text-center">
+                <a href="https://wa.me/6282343432072?text=Halo%20Admin%20RAJAASIN,%20saya%20ingin%20berbagi%20testimoni%20tentang%20produk%20yang%20sudah%20saya%20beli." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white dark:bg-navy hover:bg-navy dark:hover:bg-gold text-navy dark:text-cream hover:text-cream dark:hover:text-navy-dark border border-gold/40 font-semibold text-sm transition-all shadow-sm">
+                    <i class="fa-solid fa-star text-gold"></i>
+                    <span>Sudah Pernah Coba? Kirim Testimoni Anda</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. TENTANG RAJAASIN & PROSES PENGOLAHAN ==================== -->
+    <section id="tentang" class="scroll-mt-24 py-20 lg:py-28 bg-navy dark:bg-navy-dark text-cream relative overflow-hidden transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Gambar & Kolase -->
+                <div class="lg:col-span-6">
+                    <div class="relative">
+                        <div class="rounded-2xl overflow-hidden border border-gold/30 shadow-2xl">
+                            <img src="tentang-selayar.webp.png" 
+                                 loading="lazy"
+                                 decoding="async"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/1000x750/0D1E2A/B78B45?text=Perairan+Takabonerate+Selayar'"
+                                 alt="Perairan Laut Dalam Kepulauan Selayar" 
+                                 class="w-full h-[380px] sm:h-[450px] object-cover">
+                        </div>
+                        <!-- Box Kutipan -->
+                        <div class="mt-6 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 bg-cream dark:bg-navy-darker text-navy dark:text-cream p-6 rounded-2xl shadow-xl max-w-xs border-l-4 border-gold">
+                            <p class="font-serif italic text-base font-semibold leading-snug">
+                                "Dari laut biru Takabonerate yang terjaga, kami menghadirkan kebanggaan bahari Sulawesi Selatan ke seluruh penjuru negeri."
+                            </p>
+                            <p class="text-xs font-bold text-gold-dark dark:text-gold uppercase tracking-wider mt-3">— PT Takabonerate Samudra Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Narasi Perusahaan -->
+                <div class="lg:col-span-6 lg:pl-6">
+                    <span class="text-gold font-semibold text-xs sm:text-sm tracking-[0.2em] uppercase">Tentang RAJAASIN</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream mt-2 mb-6 leading-tight">
+                        Memberdayakan Nelayan Pulau Rajuni & Selayar dengan Standar Modern
+                    </h2>
+                    
+                    <p class="text-cream/85 text-sm sm:text-base leading-relaxed mb-5">
+                        <strong>RAJAASIN</strong> merupakan merek unggulan di bawah naungan <strong>PT Takabonerate Samudra Indonesia</strong> yang lahir dari kecintaan terhadap kekayaan hasil laut Kepulauan Selayar, khususnya kawasan <strong>Pulau Rajuni</strong> di jantung Taman Nasional Taka Bonerate—atol terbesar ketiga di dunia.
+                    </p>
+                    
+                    <p class="text-cream/85 text-sm sm:text-base leading-relaxed mb-8">
+                        Kami bermitra langsung dengan nelayan lokal dengan sistem pembelian yang adil untuk memastikan hanya ikan tangkapan segar berkualitas terbaik yang masuk ke fasilitas pengolahan kami. Setiap ekor ikan dibersihkan menggunakan air mengalir higienis, digarami secara presisi, dikeringkan dalam ruang higienis terkontrol, lalu disegel vakum untuk menjaga kemurnian rasa.
+                    </p>
+
+                    <!-- 3 Tahap Proses Singkat -->
+                    <div id="proses" class="scroll-mt-28 space-y-4 border-t border-cream/15 pt-7">
+                        <h3 class="font-serif text-lg font-bold text-gold mb-3">Standar Pengolahan 3-Tahap RAJAASIN:</h3>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-gold text-navy-dark font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">1</div>
+                            <div>
+                                <h4 class="font-semibold text-cream text-sm sm:text-base">Sortasi Ketat Hasil Tangkapan Nelayan</h4>
+                                <p class="text-xs sm:text-sm text-cream/70">Hanya ikan karang dan ikan pelagis segar bertekstur padat yang lolos kurasi awal di Pulau Rajuni.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-gold text-navy-dark font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">2</div>
+                            <div>
+                                <h4 class="font-semibold text-cream text-sm sm:text-base">Penggaraman Presisi & Pengeringan Higienis</h4>
+                                <p class="text-xs sm:text-sm text-cream/70">Menggunakan garam konsumsi murni tanpa bahan pemutih atau formalin, dikeringkan hingga kadar air ideal.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-gold text-navy-dark font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">3</div>
+                            <div>
+                                <h4 class="font-semibold text-cream text-sm sm:text-base">Penyegelan Vakum & Kontrol Kualitas</h4>
+                                <p class="text-xs sm:text-sm text-cream/70">Dikemas kedap udara untuk mengunci kesegaran maksimal dan siap dikirim dengan aman.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. MITRA RESELLER & B2B / SUPERMARKET ==================== -->
+    <section id="mitra" class="scroll-mt-24 py-20 bg-cream-light dark:bg-navy-darker transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-navy to-navy-dark rounded-3xl p-8 sm:p-12 lg:p-16 text-cream shadow-2xl border border-gold/30 relative overflow-hidden">
+                <!-- Dekorasi Sudut -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gold/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                    <div class="lg:col-span-7">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold text-xs font-semibold tracking-widest uppercase mb-4">
+                            Kemitraan Strategis & B2B
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream mb-4 leading-tight">
+                            Peluang Kemitraan Reseller, Toko Oleh-Oleh, Supermarket & Restoran
+                        </h2>
+                        <p class="text-cream/85 text-sm sm:text-base leading-relaxed mb-6">
+                            <strong>PT Takabonerate Samudra Indonesia</strong> membuka peluang kerja sama suplai rutin maupun keagenan resmi produk <strong>RAJAASIN</strong> untuk wilayah <strong>Makassar, Gowa, Maros</strong>, serta kota-kota besar lainnya di seluruh Indonesia.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                            <div class="flex items-center gap-3 bg-white/5 p-3.5 rounded-xl border border-white/10">
+                                <i class="fa-solid fa-store text-gold text-lg"></i>
+                                <span class="text-sm font-medium">Toko Oleh-Oleh & Pusat Souvenir</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/5 p-3.5 rounded-xl border border-white/10">
+                                <i class="fa-solid fa-cart-shopping text-gold text-lg"></i>
+                                <span class="text-sm font-medium">Supermarket & Swalayan Modern</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/5 p-3.5 rounded-xl border border-white/10">
+                                <i class="fa-solid fa-utensils text-gold text-lg"></i>
+                                <span class="text-sm font-medium">Restoran Seafood, Hotel & Katering</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/5 p-3.5 rounded-xl border border-white/10">
+                                <i class="fa-solid fa-handshake text-gold text-lg"></i>
+                                <span class="text-sm font-medium">Reseller & Distributor Luar Kota</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="https://wa.me/6282343432072?text=Halo%20Tim%20B2B%20RAJAASIN%20(PT%20Takabonerate%20Samudra%20Indonesia),%20saya%20tertarik%20untuk%20mengajukan%20kerja%20sama%20Reseller%20/%20Suplai%20B2B." 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gold hover:bg-gold-light text-navy-dark font-bold text-sm sm:text-base transition-all shadow-gold-glow">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Ajukan Kemitraan & Katalog Harga B2B</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Benefit Mitra -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-cream dark:bg-navy-darker text-charcoal dark:text-cream/90 rounded-2xl p-6 sm:p-8 shadow-xl border border-gold/40">
+                            <h3 class="font-serif text-xl font-bold text-navy dark:text-gold mb-4 pb-3 border-b border-navy/10 dark:border-gold/20">Keuntungan Bermitra dengan Kami:</h3>
+                            <ul class="space-y-3.5 text-sm">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-gold-dark dark:text-gold mt-1"></i>
+                                    <span><strong>Margin Keuntungan Menarik</strong> dengan harga khusus grosir / B2B langsung dari produsen utama.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-gold-dark dark:text-gold mt-1"></i>
+                                    <span><strong>Kemasan Ritel Elegan & Siap Pajang</strong> dengan label informasi produk, berat bersih, dan daya simpan yang jelas.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-gold-dark dark:text-gold mt-1"></i>
+                                    <span><strong>Pasokan Stabil Sepanjang Tahun</strong> berkat jaringan langsung nelayan Pulau Rajuni & Selayar.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-gold-dark dark:text-gold mt-1"></i>
+                                    <span><strong>Bebas Bau Menyengat</strong> di rak toko karena seluruh produk disegel vakum kedap udara.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. FOOTER LENGKAP ==================== -->
+    <footer class="bg-navy-dark dark:bg-[#050C12] text-cream pt-16 pb-10 border-t border-gold/25 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-cream/10">
+                <!-- Kolom Brand -->
+                <div class="lg:col-span-5">
+                    <a href="#" class="flex items-center gap-3.5 mb-5 group">
+                        <div class="w-12 h-12 rounded-xl bg-cream-light p-1 flex items-center justify-center shadow-md overflow-hidden shrink-0 border border-gold/40">
+                            <img src="favicon.png.png" alt="Logo RAJAASIN" class="w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <span class="font-cinzel text-2xl font-bold tracking-widest text-cream block leading-none">RAJA<span class="text-gold">ASIN</span></span>
+                            <span class="text-[10px] tracking-[0.12em] text-cream/75 uppercase block mt-1">Ikan Asin Takabonerate &bull; Cita Rasa Rajuni</span>
+                        </div>
+                    </a>
+                    <p class="text-cream/75 text-sm leading-relaxed max-w-md mb-6">
+                        Menghadirkan standar baru ikan asin premium Indonesia langsung dari perairan laut dalam Selayar & Pulau Rajuni. Higienis, bebas pengawet berbahaya, dan dikemas vakum modern untuk keluarga dan mitra bisnis Anda.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://wa.me/6282343432072" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-navy-light hover:bg-gold text-cream hover:text-navy-dark flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                        <a href="#produk" aria-label="Katalog" class="w-10 h-10 rounded-full bg-navy-light hover:bg-gold text-cream hover:text-navy-dark flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Navigasi Cepat -->
+                <div class="lg:col-span-3">
+                    <h4 class="font-serif text-lg font-bold text-gold mb-4">Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/80">
+                        <li><a href="#keunggulan" class="hover:text-gold transition-colors">Keunggulan Kualitas</a></li>
+                        <li><a href="#produk" class="hover:text-gold transition-colors">Katalog 5 Produk Premium</a></li>
+                        <li><a href="#alur-pemesanan" class="hover:text-gold transition-colors">Alur Pemesanan</a></li>
+                        <li><a href="#testimoni" class="hover:text-gold transition-colors">Testimoni Pelanggan</a></li>
+                        <li><a href="#tentang" class="hover:text-gold transition-colors">Tentang & Standar Proses</a></li>
+                        <li><a href="#mitra" class="hover:text-gold transition-colors">Kemitraan Reseller & B2B</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom Kontak & Lokasi -->
+                <div class="lg:col-span-4">
+                    <h4 class="font-serif text-lg font-bold text-gold mb-4">Kontak & Lokasi Operasional</h4>
+                    <ul class="space-y-4 text-sm text-cream/80">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-brands fa-whatsapp text-gold text-lg mt-0.5"></i>
+                            <div>
+                                <span class="block text-xs text-cream/60 uppercase tracking-wider">Layanan Pemesanan & B2B</span>
+                                <a href="https://wa.me/6282343432072" target="_blank" rel="noopener noreferrer" class="font-semibold text-cream hover:text-gold transition-colors text-base">0823-4343-2072</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-gold text-lg mt-0.5"></i>
+                            <div>
+                                <span class="block text-xs text-cream/60 uppercase tracking-wider">Pusat Distribusi & Produksi</span>
+                                <span class="font-medium text-cream">Makassar & Kepulauan Selayar (Pulau Rajuni), Sulawesi Selatan, Indonesia</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-clock text-gold text-lg mt-0.5"></i>
+                            <div>
+                                <span class="block text-xs text-cream/60 uppercase tracking-wider">Jam Operasional Admin</span>
+                                <span>Senin – Sabtu: 08.00 – 20.00 WITA</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/60 text-center sm:text-left">
+                <p>&copy; <span id="current-year"></span> <strong>PT Takabonerate Samudra Indonesia</strong>. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p>Merek Terdaftar: <span class="text-gold font-semibold">RAJAASIN</span> — Ikan Asin Takabonerate &bull; Cita Rasa Rajuni.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL ZOOM FOTO TESTIMONI ==================== -->
+    <div id="testimoni-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-navy-darker/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Preview Bukti Testimoni">
+        <div class="relative max-w-2xl w-full bg-navy border border-gold/40 rounded-2xl overflow-hidden shadow-2xl">
+            <button type="button" id="close-modal-btn" aria-label="Tutup Preview" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-navy-dark/80 hover:bg-gold text-cream hover:text-navy-dark flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <img id="modal-image" src="" alt="Bukti Testimoni Pelanggan RAJAASIN" class="w-full max-h-[80vh] object-contain bg-navy-dark">
+            <div id="modal-caption" class="px-5 py-3 text-xs sm:text-sm text-cream/85 text-center border-t border-gold/20"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 10. FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/6282343432072?text=Halo%20Admin%20RAJAASIN,%20saya%20ingin%20memesan%20ikan%20asin%20premium%20Selayar." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Chat WhatsApp RAJAASIN"
+       class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 group flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white px-4 py-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl transition-all duration-300 hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+        <span class="hidden sm:inline-block font-bold text-sm tracking-wide pr-1">Pesan via WhatsApp</span>
+        <!-- Indikator Online -->
+        <span class="absolute top-0 right-0 flex h-3.5 w-3.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-gold border-2 border-white"></span>
+        </span>
+    </a>
+
+    <!-- ==================== FILE DATA TESTIMONI EKSTERNAL (OPSIONAL) ==================== -->
+    <script src="testimoni.js"></script>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        // Nomor WhatsApp Resmi RAJAASIN
+        const WA_NUMBER = "6282343432072";
+
+        // Data 5 Produk Unggulan RAJAASIN (Sesuai File di GitHub)
+        const products = [
+            {
+                id: "sunu",
+                name: "Ikan Sunu Kering Premium",
+                badge: "BEST SELLER",
+                badgeType: "gold",
+                categories: ["bestseller", "karang"],
+                origin: "Laut Dalam Pulau Rajuni",
+                description: "Primadona ikan karang Selayar dengan daging putih tebal, tekstur lembut berserat halus, dan cita rasa gurih manis alami.",
+                image: "produk-sunu.webp.webp",
+                prices: {
+                    "250gr": 65000,
+                    "500gr": 125000,
+                    "1kg": 240000
+                }
+            },
+            {
+                id: "kakap-merah",
+                name: "Ikan Kakap Merah Kering",
+                badge: "FAVORIT KELUARGA",
+                badgeType: "navy",
+                categories: ["karang", "bestseller"],
+                origin: "Laut Dalam Selayar",
+                description: "Potongan daging ikan kakap merah tebal dengan kadar garam seimbang (tidak terlalu asin), menghasilkan aroma harum khas saat digoreng kering.",
+                image: "produk-kakap-merah.webp.webp",
+                prices: {
+                    "250gr": 52000,
+                    "500gr": 98000,
+                    "1kg": 190000
+                }
+            },
+            {
+                id: "kakap-putih",
+                name: "Ikan Kakap Putih Kering",
+                badge: "PILIHAN KOKI",
+                badgeType: "navy",
+                categories: ["karang"],
+                origin: "Kepulauan Selayar",
+                description: "Tekstur daging kenyal dan bersih dengan serpihan daging besar, sangat cocok untuk tumisan cabai hijau maupun lauk pendamping nasi hangat.",
+                image: "produk-kakap-putih.webp.webp",
+                prices: {
+                    "250gr": 48000,
+                    "500gr": 92000,
+                    "1kg": 178000
+                }
+            },
+            {
+                id: "katamba",
+                name: "Ikan Katamba Kering",
+                badge: "KHAS SULAWESI",
+                badgeType: "navy",
+                categories: ["khas", "karang"],
+                origin: "Pulau Rajuni, Selayar",
+                description: "Ikan lencam/katamba khas perairan Sulawesi dengan karakter daging padat, gurih meresap hingga ke tulang, dan renyah saat digoreng.",
+                image: "produk-katamba.webp.webp",
+                prices: {
+                    "250gr": 45000,
+                    "500gr": 85000,
+                    "1kg": 165000
+                }
+            },
+            {
+                id: "sinrilik",
+                name: "Ikan Sinrilik Khas Selayar",
+                badge: "WARISAN LOKAL",
+                badgeType: "gold",
+                categories: ["khas", "bestseller"],
+                origin: "Autentik Kepulauan Selayar",
+                description: "Olahan ikan khas tradisional Kepulauan Selayar dengan bumbu dan teknik pengeringan warisan turun-temurun yang menghadirkan rasa autentik tak tergantikan.",
+                image: "produk-sinrilik.webp.webp",
+                prices: {
+                    "250gr": 50000,
+                    "500gr": 95000,
+                    "1kg": 185000
+                }
+            }
+        ];
+
+        // Fallback Testimoni Teks (Rapi tanpa kotak gambar rusak saat foto testimoni belum diunggah)
+        const DEFAULT_TESTIMONI = [
+            {
+                nama: "Ibu Hj. Rahmawati",
+                kota: "Makassar",
+                produk: "Ikan Sunu Kering Premium (500gr)",
+                rating: 5,
+                pesan: "MasyaAllah, ikannya bersih sekali dan dagingnya tebal. Tidak terlalu asin seperti ikan asin di pasar, digoreng kering lalu dicocol sambal dabu-dabu langsung habis sekeluarga. Kemasan vakumnya juga rapi banget, tidak bau sama sekali.",
+                image: "",
+                labelFoto: ""
+            },
+            {
+                nama: "Bpk. Hendra Wijaya",
+                kota: "Jakarta Selatan",
+                produk: "Ikan Kakap Merah & Sinrilik (1kg)",
+                rating: 5,
+                pesan: "Pesan untuk oleh-oleh keluarga di Jakarta, pengiriman dari Makassar cepat dan aman. Sampai rumah masih sangat segar karena disegel vakum kedap udara. Sudah repeat order ketiga kalinya, kualitas selalu konsisten.",
+                image: "",
+                labelFoto: ""
+            },
+            {
+                nama: "Chef Arman (Pemilik Resto Seafood)",
+                kota: "Surabaya",
+                produk: "Ikan Kakap Putih & Katamba (Suplai B2B)",
+                rating: 5,
+                pesan: "Untuk kebutuhan dapur restoran, standar kebersihan dan kadar garam RAJAASIN sangat memuaskan. Daging ikan tidak hancur saat diolah dan aroma gurih khas laut dalam Selayar terasa beda. Sangat direkomendasikan.",
+                image: "",
+                labelFoto: ""
+            }
+        ];
+
+        // State ukuran kemasan aktif untuk masing-masing produk (default: 250gr)
+        const selectedSizes = {};
+        products.forEach(p => {
+            selectedSizes[p.id] = "250gr";
+        });
+
+        // Format Rupiah
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(angka);
+        }
+
+        // Membuat URL WhatsApp Otomatis sesuai Produk & Ukuran Terpilih
+        function generateWhatsAppLink(productName, size, price) {
+            const message = `Halo Admin *RAJAASIN* (PT Takabonerate Samudra Indonesia), saya ingin memesan produk berikut:\n\n` +
+                            `• *Produk:* ${productName}\n` +
+                            `• *Ukuran Kemasan:* ${size} (Vacuum-Packed)\n` +
+                            `• *Estimasi Harga:* ${formatRupiah(price)}\n\n` +
+                            `Mohon informasi ketersediaan stok dan ongkos kirim ke alamat saya. Terima kasih.`;
+            return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+        }
+
+        // Render Kartu 5 Produk ke Grid
+        function renderProducts(filterCategory = "all") {
+            const grid = document.getElementById("product-grid");
+            grid.innerHTML = "";
+
+            const filtered = filterCategory === "all" 
+                ? products 
+                : products.filter(p => p.categories.includes(filterCategory));
+
+            filtered.forEach(product => {
+                const currentSize = selectedSizes[product.id];
+                const currentPrice = product.prices[currentSize];
+                const waUrl = generateWhatsAppLink(product.name, currentSize, currentPrice);
+
+                const badgeClass = product.badgeType === "gold" 
+                    ? "bg-gold text-navy-dark font-bold" 
+                    : "bg-navy/90 text-cream border border-gold/40 font-semibold";
+
+                const card = document.createElement("div");
+                card.className = "w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] bg-white dark:bg-navy rounded-2xl overflow-hidden border border-gold/25 shadow-luxury dark:shadow-luxury-dark flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5";
+                
+                card.innerHTML = `
+                    <div>
+                        <!-- Gambar Produk -->
+                        <div class="relative h-60 bg-navy-dark overflow-hidden group">
+                            <img src="${product.image}" 
+                                 loading="lazy"
+                                 decoding="async"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x600/142B3B/B78B45?text=${encodeURIComponent(product.name)}'"
+                                 alt="${product.name}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy-dark/70 via-transparent to-transparent"></div>
+                            
+                            <!-- Badge Atas -->
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] tracking-wider uppercase shadow-md ${badgeClass}">
+                                ${product.badgeType === 'gold' ? '<i class="fa-solid fa-crown mr-1"></i>' : ''}${product.badge}
+                            </span>
+
+                            <!-- Label Kemasan Vakum -->
+                            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-navy/85 backdrop-blur-sm text-cream text-[11px] flex items-center gap-1.5 border border-white/15">
+                                <i class="fa-solid fa-shield-halved text-gold"></i> Vacuum Packed
+                            </span>
+                        </div>
+
+                        <!-- Detail Konten -->
+                        <div class="p-6 pb-4">
+                            <div class="text-xs font-medium text-gold-dark dark:text-gold uppercase tracking-wider mb-1">
+                                <i class="fa-solid fa-location-dot mr-1"></i> ${product.origin}
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-navy dark:text-cream mb-2">${product.name}</h3>
+                            <p class="text-charcoal/75 dark:text-cream/75 text-sm leading-relaxed mb-5">
+                                ${product.description}
+                            </p>
+
+                            <!-- Pemilih Ukuran Kemasan -->
+                            <div class="mb-4">
+                                <span class="block text-xs font-semibold text-navy/80 dark:text-cream/80 uppercase tracking-wider mb-2">
+                                    Pilih Berat Kemasan Vakum:
+                                </span>
+                                <div class="grid grid-cols-3 gap-2" data-size-group="${product.id}">
+                                    ${["250gr", "500gr", "1kg"].map(size => {
+                                        const isSelected = currentSize === size;
+                                        return `
+                                            <button type="button" 
+                                                    data-size="${size}"
+                                                    onclick="selectSize('${product.id}', '${size}')"
+                                                    class="py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold border transition-all ${
+                                                        isSelected 
+                                                        ? 'bg-navy dark:bg-gold text-cream dark:text-navy-dark border-navy dark:border-gold shadow-sm' 
+                                                        : 'bg-cream-light dark:bg-navy-dark text-navy dark:text-cream border-navy/15 dark:border-gold/25 hover:border-gold'
+                                                    }">
+                                                ${size}
+                                            </button>
+                                        `;
+                                    }).join("")}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Harga & Tombol Pesan WhatsApp -->
+                    <div class="px-6 pb-6 pt-3 border-t border-cream-dark dark:border-gold/20 bg-cream-light/50 dark:bg-navy-dark/60">
+                        <div class="flex items-end justify-between mb-4">
+                            <div>
+                                <span id="label-size-${product.id}" class="text-xs text-charcoal/60 dark:text-cream/65 block">Harga Kemasan ${currentSize}</span>
+                                <span id="price-${product.id}" class="font-serif text-2xl font-bold text-navy dark:text-gold-light">${formatRupiah(currentPrice)}</span>
+                            </div>
+                            <span class="text-[11px] text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700/50 px-2 py-0.5 rounded font-medium">
+                                <i class="fa-solid fa-check mr-1"></i>Stok Tersedia
+                            </span>
+                        </div>
+
+                        <a id="btn-wa-${product.id}" 
+                           href="${waUrl}" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full py-3.5 px-4 rounded-xl bg-gold hover:bg-gold-light text-navy-dark font-bold text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-md hover:shadow-gold-glow">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span id="btn-wa-text-${product.id}">Pesan ${currentSize} via WhatsApp</span>
+                        </a>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Render Kartu Testimoni dari testimoni.js (dengan fallback otomatis)
+        function renderTestimonials() {
+            const grid = document.getElementById("testimonial-grid");
+            if (!grid) return;
+
+            const list = (typeof TESTIMONI_RAJAASIN !== "undefined" && Array.isArray(TESTIMONI_RAJAASIN) && TESTIMONI_RAJAASIN.length > 0)
+                ? TESTIMONI_RAJAASIN
+                : DEFAULT_TESTIMONI;
+
+            grid.innerHTML = "";
+
+            list.forEach((item, index) => {
+                const stars = Array.from({ length: item.rating || 5 }, () =>
+                    '<i class="fa-solid fa-star text-gold text-xs"></i>'
+                ).join("");
+
+                const initial = item.nama ? item.nama.charAt(0).toUpperCase() : "R";
+                const captionText = `${item.nama} (${item.kota}) — ${item.produk}`;
+                const hasImage = item.image && item.image.trim() !== "";
+
+                const card = document.createElement("div");
+                card.className = "bg-white dark:bg-navy rounded-2xl p-6 border border-gold/20 shadow-luxury dark:shadow-luxury-dark flex flex-col justify-between transition-all duration-300 hover:-translate-y-1";
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Rating & Badge Terverifikasi -->
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1">${stars}</div>
+                            <span class="text-[11px] text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700/50 px-2.5 py-0.5 rounded-full font-medium">
+                                <i class="fa-solid fa-circle-check mr-1"></i>Pembeli Terverifikasi
+                            </span>
+                        </div>
+
+                        <!-- Kutipan Ulasan -->
+                        <p class="text-charcoal/85 dark:text-cream/85 text-sm leading-relaxed italic mb-5">
+                            "${item.pesan}"
+                        </p>
+
+                        ${hasImage ? `
+                        <!-- Thumbnail Bukti Testimoni (Klik untuk Zoom) -->
+                        <button type="button"
+                                onclick="openTestimonialModal('${item.image}', '${captionText.replace(/'/g, "\'")}')"
+                                class="w-full mb-5 rounded-xl overflow-hidden border border-gold/25 bg-navy-dark relative group text-left block">
+                            <img src="${item.image}"
+                                 loading="lazy"
+                                 decoding="async"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x400/142B3B/B78B45?text=Bukti+Testimoni+${index + 1}'"
+                                 alt="Testimoni ${item.nama}"
+                                 class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-navy-dark/30 group-hover:bg-navy-dark/10 transition flex items-end justify-between p-3">
+                                <span class="px-2.5 py-1 rounded-md bg-navy/85 text-cream text-[11px] font-medium backdrop-blur-sm">
+                                    <i class="fa-solid fa-magnifying-glass-plus text-gold mr-1"></i> ${item.labelFoto || "Lihat Bukti"}
+                                </span>
+                            </div>
+                        </button>
+                        ` : ""}
+                    </div>
+
+                    <!-- Identitas Pembeli -->
+                    <div class="pt-4 border-t border-cream-dark dark:border-gold/20 flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-full bg-navy dark:bg-gold text-gold dark:text-navy-dark font-serif font-bold flex items-center justify-center shrink-0">
+                            ${initial}
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="font-serif font-bold text-navy dark:text-cream text-sm truncate">${item.nama}</h3>
+                            <p class="text-xs text-charcoal/65 dark:text-cream/65 truncate">${item.kota} &bull; <span class="text-gold-dark dark:text-gold font-medium">${item.produk}</span></p>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Modal Preview Foto Testimoni
+        window.openTestimonialModal = function(imgSrc, caption) {
+            const modal = document.getElementById("testimoni-modal");
+            const modalImg = document.getElementById("modal-image");
+            const modalCaption = document.getElementById("modal-caption");
+            if (!modal || !modalImg) return;
+
+            modalImg.src = imgSrc;
+            modalCaption.textContent = caption;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.classList.add("overflow-hidden");
+        };
+
+        function closeTestimonialModal() {
+            const modal = document.getElementById("testimoni-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.classList.remove("overflow-hidden");
+        }
+
+        // Fungsi Mengubah Ukuran Kemasan Secara Efisien
+        window.selectSize = function(productId, size) {
+            selectedSizes[productId] = size;
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const newPrice = product.prices[size];
+            const newWaUrl = generateWhatsAppLink(product.name, size, newPrice);
+
+            const labelEl = document.getElementById(`label-size-${productId}`);
+            const priceEl = document.getElementById(`price-${productId}`);
+            const waBtnEl = document.getElementById(`btn-wa-${productId}`);
+            const waTextEl = document.getElementById(`btn-wa-text-${productId}`);
+
+            if (labelEl) labelEl.textContent = `Harga Kemasan ${size}`;
+            if (priceEl) priceEl.textContent = formatRupiah(newPrice);
+            if (waBtnEl) waBtnEl.href = newWaUrl;
+            if (waTextEl) waTextEl.textContent = `Pesan ${size} via WhatsApp`;
+
+            const btnGroup = document.querySelector(`[data-size-group="${productId}"]`);
+            if (btnGroup) {
+                btnGroup.querySelectorAll("button").forEach(btn => {
+                    const isSelected = btn.getAttribute("data-size") === size;
+                    if (isSelected) {
+                        btn.className = "py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold border transition-all bg-navy dark:bg-gold text-cream dark:text-navy-dark border-navy dark:border-gold shadow-sm";
+                    } else {
+                        btn.className = "py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold border transition-all bg-cream-light dark:bg-navy-dark text-navy dark:text-cream border-navy/15 dark:border-gold/25 hover:border-gold";
+                    }
+                });
+            }
+        };
+
+        // Fungsi Toggle Tema Gelap / Terang
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const isDark = htmlEl.classList.toggle("dark");
+            localStorage.setItem("rajaasin-theme", isDark ? "dark" : "light");
+        }
+
+        // Inisialisasi Event Listener setelah DOM siap
+        document.addEventListener("DOMContentLoaded", () => {
+            renderProducts("all");
+            renderTestimonials();
+
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+
+            // Event Listener Toggle Tema (Desktop & Mobile)
+            const themeDesktop = document.getElementById("theme-toggle-desktop");
+            const themeMobile = document.getElementById("theme-toggle-mobile");
+            if (themeDesktop) themeDesktop.addEventListener("click", toggleTheme);
+            if (themeMobile) themeMobile.addEventListener("click", toggleTheme);
+
+            // Event Listener Modal Testimoni
+            const modal = document.getElementById("testimoni-modal");
+            const closeBtn = document.getElementById("close-modal-btn");
+            if (closeBtn) closeBtn.addEventListener("click", closeTestimonialModal);
+            if (modal) {
+                modal.addEventListener("click", (e) => {
+                    if (e.target === modal) closeTestimonialModal();
+                });
+            }
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") closeTestimonialModal();
+            });
+
+            // Logika Filter Kategori
+            const filterButtons = document.querySelectorAll(".filter-btn");
+            filterButtons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    filterButtons.forEach(b => {
+                        b.className = "filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-navy text-navy dark:text-cream border border-navy/15 dark:border-gold/30 hover:border-gold";
+                    });
+                    btn.className = "filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-navy dark:bg-gold text-cream dark:text-navy-dark shadow-md";
+
+                    const filterValue = btn.getAttribute("data-filter");
+                    renderProducts(filterValue);
+                });
+            });
+
+            // Logika Menu Mobile Toggle
+            const mobileBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            const menuIcon = document.getElementById("menu-icon");
+            const mobileLinks = document.querySelectorAll(".mobile-link");
+
+            mobileBtn.addEventListener("click", () => {
+                const isHidden = mobileMenu.classList.toggle("hidden");
+                mobileBtn.setAttribute("aria-expanded", String(!isHidden));
+                if (isHidden) {
+                    menuIcon.classList.remove("fa-xmark");
+                    menuIcon.classList.add("fa-bars");
+                } else {
+                    menuIcon.classList.remove("fa-bars");
+                    menuIcon.classList.add("fa-xmark");
+                }
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener("click", () => {
+                    mobileMenu.classList.add("hidden");
+                    mobileBtn.setAttribute("aria-expanded", "false");
+                    menuIcon.classList.remove("fa-xmark");
+                    menuIcon.classList.add("fa-bars");
+                });
+            });
+        });
+    </script>
+</body>
+</html>
